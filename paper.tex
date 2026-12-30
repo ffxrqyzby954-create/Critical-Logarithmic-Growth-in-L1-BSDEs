@@ -1,0 +1,138 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+\IfFileExists{glyphtounicode-cmr.tex}{\input{glyphtounicode-cmr.tex}}{}
+\pdfgentounicode=1
+\fi
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,enumitem,longtable,calc}
+\usepackage{xspace}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\ri}{\operatorname{ri}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\co}{\preceq_{\mathrm{cx}}}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\SSM}{\mathcal S}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\NWZ}{Nutz, Wang and Zhang\xspace}
+\newcommand{\sectiontitle}[1]{\section{#1}}
+\newcommand{\AW}{\mathcal{AW}_1}
+\title[Critical growth in scalar BSDEs]{The critical exponent for iterated logarithmic growth in scalar BSDEs}
+\author{Zhouding Liu}
+\date{Preliminary Research Draft, December 31, 2026}
+\keywords{Backward stochastic differential equation, integrable terminal value, class (D), iterated logarithm, critical exponent}
+\begin{document}
+\begin{abstract}
+The exponent $1/2$ is excluded from the universal existence range for scalar backward stochastic differential equations with integrable terminal values at every finite depth of iterated logarithms. A deterministic change of clock gives bounded solutions with summable terminal expectations and arbitrarily large initial values. The sum of their terminal values admits no solution of class (D), even though the generator is globally Lipschitz.
+\end{abstract}
+\maketitle
+\section{The threshold}
+Let $B$ be real Brownian motion with its augmented natural filtration on $[0,T]$, $T>0$. For $e_1=e$, $e_{j+1}=\exp(e_j)$ and $\ell_j$ the $j$-fold logarithm, set
+\[
+ I(x)=\left(\prod_{j=1}^{n-1}\ell_j(e_n+x)^{1/2}\right)\ell_n(e_n+x)^\lambda,\qquad x\ge0.
+\]
+Fan, Hu and Tang \cite{FHT} establish existence under their one-sided growth and local quadratic bounds for $\lambda>1/2$. Remark 2.3(ii) asks about the remaining positive exponents. The first level also appears in \cite{first}.
+
+\begin{theorem}\label{thm}
+For $n\ge1$, $0<\lambda\le1/2$ and any $\gamma,c>0$, there exist $\xi\ge0$ with $\E\xi\le1$ and a deterministic globally Lipschitz function
+\[
+ 0\le g(z)\le \min\{\gamma|z|/I(|z|),c|z|^2\}
+\]
+such that
+\begin{equation}\label{eq}
+ Y_t=\xi+\int_t^Tg(Z_s)\dd s-\int_t^T Z_s\dd B_s
+\end{equation}
+has no solution with $Y$ of class (D).
+\end{theorem}
+Here class (D) means uniform integrability over all stopping times up to $T$. We require only that $Y$ be continuous and adapted and that the predictable $Z$ have almost surely finite integrated square.
+
+\section{A finite clock with divergent accumulated drift}
+Put $\eta=\min(\gamma,c)$, $q(x)=x/(1+x)$ and $g(z)=\eta |z|q(|z|)/I(|z|)$. The bounds follow from $I\ge1$. Logarithmic differentiation yields $0\le xI'(x)/I(x)\le(n-1)/2+\lambda$, since all logarithms involved are at least one. Together with $xq'(x)\le1$ this gives global Lipschitz continuity.
+
+Write $\phi(u)=1/I(e^{2u})$ and $A(u)=\int_0^u\phi(v)^2\dd v$. Then $A(\infty)=\infty$. Indeed $x=e_n+e^{2u}$ makes the tail integral comparable to
+\[
+ \int^\infty\frac{\dd x}{x\ell_1(x)\cdots\ell_{n-1}(x)\ell_n(x)^{2\lambda}}
+ =\int^\infty s^{-2\lambda}\dd s ,
+\]
+using $s=\ell_n(x)$ and the empty product convention. Set
+\[
+ C=\sqrt{T/4},\quad a(u)=C\phi(u)(1+A(u))^{-3/4},\quad
+ k=1/a,\quad t(u)=\int_0^u a(v)^2\dd v .
+\]
+Changing variables to $A$ gives
+\begin{equation}\label{clock}
+ t(\infty)=2C^2=T/2,\qquad \int_0^\infty a(u)\phi(u)\dd u=\infty.
+\end{equation}
+Since $A(u)\le u$ and each logarithm of $e_n+e^{2u}$ is $O(1+u)$, $k$ grows at most polynomially and $k\ge1/C$. With $u(t)$ the inverse clock on $[0,T/2)$,
+\[
+ W_u=\int_0^{t(u)}k(u(s))\dd B_s
+\]
+is Brownian in the time-changed filtration by independent Gaussian increments and variance $u$.
+
+\begin{lemma}\label{loss}
+For each $x>0$ the positive process given by
+\[
+ \dd X_u=X_u\dd W_u-a(u)^2g(k(u)X_u)\dd u,\qquad X_0=x
+\]
+exists for all finite $u$ and satisfies $\lim_{u\to\infty}\E X_u=0$.
+\end{lemma}
+\begin{proof}
+Solve pathwise for $H=\log X$ by
+\begin{equation}\label{tilt}
+ H_u=\log x+W_u-u/2-D_u,\qquad
+ D_u=\eta\int_0^u a(v)\frac{q(k(v)e^{H_v})}{I(k(v)e^{H_v})}\dd v .
+\end{equation}
+The drift is locally Lipschitz in $H$ and bounded in magnitude by $\eta a(v)$, so the equation has a unique global solution. Exponentiation gives the stated dynamics.
+
+Tilt on $[0,u]$ by $\exp(W_u-u/2)$. Under this probability $W_v$ has the law of $\widetilde W_v+v$ for $v\le u$ with $\widetilde W$ standard Brownian. Denote by $\widetilde H,\widetilde D$ the functionals in \eqref{tilt} evaluated at this shifted path on a single auxiliary Wiener space. Then
+\[
+ \E X_u=x\,\widetilde{\E}\exp(-\widetilde D_u).
+\]
+Only finite-horizon changes of measure are used. Since $0\le\widetilde D_v\le\eta\sqrt{vT/2}$ by Cauchy--Schwarz, we have $\widetilde H_v/v\to1/2$ almost surely. Thus eventually $1\le k(v)e^{\widetilde H_v}\le e^{2v}$. Monotonicity of $I$ and $q(1)=1/2$ now give $\widetilde D_u\ge(\eta/2)\int_{v_0}^u a(v)\phi(v)\dd v$ for a finite random $v_0$ and $u\ge v_0$. Apply \eqref{clock} and bounded convergence.
+\end{proof}
+
+\section{One terminal value}
+\begin{proof}[Proof of Theorem \ref{thm}]
+For integer $m\ge1$ start Lemma \ref{loss} at $m$ and choose a finite deterministic $U_m$ with $\E X_{U_m}<2^{-m-2}$. Let $\tau_R=\inf\{u:X_u\ge R\}$. The bound $X_u\le m\exp(W_u-u/2)$ has integrable supremum on $[0,U_m]$, so by dominated convergence some $R_m>m$ gives
+\[
+ \xi_m=X_{S_m},\qquad S_m=U_m\wedge\tau_{R_m},\qquad \E\xi_m\le2^{-m}.
+\]
+Run $Y^m_t=X_{u(t)}$ until $t(S_m)$ and keep it constant afterwards. Take $Z^m_t=k(u(t))Y^m_t$ up to that time and zero thereafter. Both are bounded since $k$ is bounded on $[0,U_m]$. Changing the deterministic clock gives $\dd Y^m=-g(Z^m)\dd t+Z^m\dd B$, also after stopping since $g(0)=0$. Thus $Y^m_0=m$ and $Y^m_T=\xi_m$ on the same Brownian space for all $m$.
+
+Take $\xi=\sum_{m\ge1}\xi_m$. Monotone convergence gives $\E\xi\le1$. Suppose \eqref{eq} has a class (D) solution. Its nonpositive drift makes $Y$ a local supermartingale. Localize both integrals and pass to the limit in the conditional inequalities by uniform integrability. Hence $Y_t\ge\E[\xi\mid\mathcal F_t]\ge0$, simultaneously by continuity.
+
+For fixed $m$ the quotient $b_t=(g(Z_t)-g(Z^m_t))/(Z_t-Z^m_t)$, set to zero on equality, is bounded. The density $\mathcal E(\int b\dd B)_T$ defines an equivalent measure $Q_m$ under which $B^m=B-\int b\dd t$ is Brownian. Then $\dd(Y-Y^m)=(Z-Z^m)\dd B^m$. This local martingale is bounded below by $-R_m$, hence is a supermartingale under $Q_m$. This step needs no transfer of class (D) between measures. Consequently $Y_0-m\ge\E_{Q_m}[\xi-\xi_m]\ge0$ for every $m$, a contradiction.
+\end{proof}
+\begin{thebibliography}{9}
+\bibitem{first} S.~Fan, Y.~Hu and S.~Tang, \emph{$L^1$ solution to scalar BSDEs with logarithmic sub-linear growth generators}, \href{https://doi.org/10.1016/j.sysconle.2023.105553}{Systems Control Lett. (2023), 105553}.
+\bibitem{FHT} S.~Fan, Y.~Hu and S.~Tang, \emph{Scalar BSDEs of iterated-logarithmically sublinear generators with integrable terminal values}, \href{https://arxiv.org/abs/2307.11300v1}{arXiv:2307.11300v1}, Theorem 2.2 and Remark 2.3(ii).
+\end{thebibliography}
+\end{document}
